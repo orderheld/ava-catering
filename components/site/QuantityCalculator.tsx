@@ -30,7 +30,7 @@ export function QuantityCalculator({ light = false }: { light?: boolean }) {
                 onClick={() => setKind(q.key)}
                 aria-pressed={kind === q.key}
                 className={cn(
-                  'rounded-full border px-4 py-2.5 text-left text-sm transition',
+                  'min-h-11 rounded-full border px-4 py-2.5 text-left text-sm transition',
                   kind === q.key
                     ? 'bg-orange border-orange text-white'
                     : light

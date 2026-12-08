@@ -31,7 +31,7 @@ export default async function AngebotPage() {
       >
         <nav aria-label="Kapitel" className="mt-12 flex flex-wrap gap-2.5">
           {cats.map((c, i) => (
-            <a key={c.slug} href={`#${c.slug}`} className="border-line text-olive hover:border-orange hover:text-orange rounded-full border bg-white/60 px-4 py-2 text-sm transition">
+            <a key={c.slug} href={`#${c.slug}`} className="border-line text-olive hover:border-orange hover:text-orange inline-flex min-h-11 items-center rounded-full border bg-white/60 px-4 py-2 text-sm transition">
               <span className="mr-2 font-serif text-[#a84505] italic" aria-hidden>0{i + 1}</span>
               {c.title}
             </a>

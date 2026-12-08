@@ -234,13 +234,13 @@ export default async function RegionPage({ params }: Props) {
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {near.map((n) => (
                     <li key={n.slug}>
-                      <Link href={`/catering/${n.slug}`} className="border-line text-olive hover:border-orange hover:text-orange inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-4 py-2 text-sm transition">
+                      <Link href={`/catering/${n.slug}`} className="border-line text-olive hover:border-orange hover:text-orange inline-flex min-h-11 items-center gap-1.5 rounded-full border bg-white/70 px-4 py-2 text-sm transition">
                         <Pin className="size-3.5" /> Catering {n.name}
                       </Link>
                     </li>
                   ))}
                   <li>
-                    <Link href="/catering" className="text-muted hover:text-orange inline-flex px-2 py-2 text-sm underline underline-offset-4">
+                    <Link href="/catering" className="text-muted hover:text-orange inline-flex min-h-11 items-center px-2 py-2 text-sm underline underline-offset-4">
                       Alle Orte
                     </Link>
                   </li>

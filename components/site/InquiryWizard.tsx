@@ -194,7 +194,7 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
                 type="button"
                 onClick={() => i < step && setStep(i)}
                 disabled={i > step}
-                className="group w-full text-left disabled:cursor-default"
+                className="group min-h-11 w-full text-left disabled:cursor-default"
                 aria-current={i === step ? 'step' : undefined}
               >
                 <span className="bg-line block h-[3px] overflow-hidden rounded-full">
@@ -287,7 +287,7 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
                 {themes.map((th) => {
                   const on = chosenThemes.includes(th)
                   return (
-                    <label key={th} className={cn('cursor-pointer rounded-full border px-4 py-2.5 text-sm transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-orange/20', on ? 'bg-orange border-orange text-white' : 'border-line hover:border-olive/40 bg-white')}>
+                    <label key={th} className={cn('inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2.5 text-sm transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-orange/20', on ? 'bg-orange border-orange text-white' : 'border-line hover:border-olive/40 bg-white')}>
                       <input type="checkbox" name="themes" value={th} checked={on} onChange={(e) => toggle(chosenThemes, setThemes, th, e.target.checked)} className="sr-only" />
                       {th}
                     </label>
@@ -303,7 +303,7 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
               {dietaryOptions.map((d) => {
                 const on = dietary.includes(d)
                 return (
-                  <label key={d} className={cn('cursor-pointer rounded-full border px-4 py-2.5 text-sm transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-orange/20', on ? 'bg-olive border-olive text-white' : 'border-line hover:border-olive/40 bg-white')}>
+                  <label key={d} className={cn('inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2.5 text-sm transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-orange/20', on ? 'bg-olive border-olive text-white' : 'border-line hover:border-olive/40 bg-white')}>
                     <input type="checkbox" name="dietary" value={d} checked={on} onChange={(e) => toggle(dietary, setDietary, d, e.target.checked)} className="sr-only" />
                     {d}
                   </label>
@@ -363,7 +363,7 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
             <p className="label">Budget pro Person (optional)</p>
             <div className="flex flex-wrap gap-2">
               {budgetOptions.map((b) => (
-                <label key={b} className={cn('cursor-pointer rounded-full border px-4 py-2.5 text-sm transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-orange/20', budget === b ? 'bg-olive border-olive text-white' : 'border-line hover:border-olive/40 bg-white')}>
+                <label key={b} className={cn('inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2.5 text-sm transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-orange/20', budget === b ? 'bg-olive border-olive text-white' : 'border-line hover:border-olive/40 bg-white')}>
                   <input type="radio" name="budget" value={b} checked={budget === b} onChange={() => setBudget(b)} className="sr-only" />
                   {b}
                 </label>
