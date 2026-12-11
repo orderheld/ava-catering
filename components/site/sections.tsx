@@ -256,15 +256,15 @@ export function ContactChips({ s, light = false }: { s: SiteSettings; light?: bo
   const cls = light ? 'border-white/20 text-cream hover:bg-white/10' : 'border-line text-olive hover:border-orange hover:text-orange bg-white/60'
   return (
     <div className="flex flex-wrap gap-2.5">
-      <a href={telHref(s.phone)} className={cn('inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition', cls)}>
+      <a href={telHref(s.phone)} className={cn('inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition', cls)}>
         <Phone className="size-4" /> {s.phone.replace('+41 ', '0')}
       </a>
       {s.whatsapp && (
-        <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener noreferrer" className={cn('inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition', cls)}>
+        <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener noreferrer" className={cn('inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition', cls)}>
           <Whatsapp className="size-4" /> WhatsApp
         </a>
       )}
-      <a href={`mailto:${s.email}`} className={cn('inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition', cls)}>
+      <a href={`mailto:${s.email}`} className={cn('inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition', cls)}>
         <Mail className="size-4" /> {s.email}
       </a>
     </div>
@@ -480,7 +480,7 @@ export function RegionBlock({ s }: { s: SiteSettings }) {
               <Link
                 href={`/catering/${r.slug}`}
                 className={cn(
-                  'inline-flex items-center rounded-full border px-4 py-2 text-sm transition',
+                  'inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm transition',
                   r.name === s.city ? 'bg-orange border-orange text-white hover:bg-orange-deep' : 'border-line text-olive hover:border-orange hover:text-orange bg-white/60',
                 )}
               >
