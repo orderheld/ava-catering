@@ -88,7 +88,7 @@ export default async function HomePage() {
 
           <div className="relative mx-auto w-full max-w-[560px] lg:mr-0">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] shadow-[0_40px_80px_-40px_rgba(47,57,22,0.55)]">
-              <Image src="/images/mezze-buffet.webp" alt="Mezze-Buffet mit Sarma, Hummus und Kısır" fill priority sizes="(min-width:1024px) 560px, 92vw" className="object-cover" />
+              <Image src="/images/mezze-buffet.webp" alt="Mezze-Buffet mit Sarma, Hummus und Kısır" fill loading="eager" fetchPriority="high" sizes="(min-width:1024px) 560px, 92vw" className="object-cover" />
             </div>
             <div
               data-reveal
