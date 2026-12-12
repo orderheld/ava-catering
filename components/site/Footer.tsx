@@ -127,9 +127,9 @@ export function Footer({ s }: { s: SiteSettings }) {
         <div className="container-x text-olive-soft/60 flex flex-col gap-3 py-6 pb-24 text-[0.8rem] sm:pb-6 lg:flex-row lg:items-center lg:justify-between">
           <p>© {year} AVA Catering · Dilsah Sever · {s.city}</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/impressum" className="hover:text-white">Impressum</Link>
-            <Link href="/datenschutz" className="hover:text-white">Datenschutz</Link>
-            <Link href="/admin" className="hover:text-white">Login</Link>
+            <Link href="/impressum" className="inline-flex min-h-11 items-center hover:text-white">Impressum</Link>
+            <Link href="/datenschutz" className="inline-flex min-h-11 items-center hover:text-white">Datenschutz</Link>
+            <Link href="/admin" className="inline-flex min-h-11 items-center hover:text-white">Login</Link>
           </div>
           <p>
             Webdesign by{' '}
