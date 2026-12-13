@@ -37,8 +37,8 @@ export function Footer({ s }: { s: SiteSettings }) {
         </div>
         <div>
           <h2 className="mb-5 text-xs font-medium tracking-[0.25em] text-[#f08a3e] uppercase">Kontakt</h2>
-          <ul className="space-y-3.5 text-[0.95rem]">
-            <li className="flex gap-3">
+          <ul className="space-y-1 text-[0.95rem]">
+            <li className="flex gap-3 pb-2">
               <Pin className="mt-0.5 size-4 shrink-0" />
               <a href={googleProfile.profile} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 {s.street}
@@ -47,29 +47,29 @@ export function Footer({ s }: { s: SiteSettings }) {
               </a>
             </li>
             <li>
-              <a href={telHref(s.phone)} className="flex items-center gap-3 hover:text-white">
+              <a href={telHref(s.phone)} className="flex min-h-11 items-center gap-3 hover:text-white">
                 <Phone className="size-4" /> {s.phone.replace('+41 ', '0')}
               </a>
             </li>
             <li>
-              <a href={`mailto:${s.email}`} className="flex items-center gap-3 hover:text-white">
+              <a href={`mailto:${s.email}`} className="flex min-h-11 items-center gap-3 hover:text-white">
                 <Mail className="size-4" /> {s.email}
               </a>
             </li>
             {s.whatsapp && (
               <li>
-                <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
+                <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 hover:text-white">
                   <Whatsapp className="size-4" /> WhatsApp
                 </a>
               </li>
             )}
             <li>
-              <a href={instagramUrl(s)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
+              <a href={instagramUrl(s)} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 hover:text-white">
                 <Instagram className="size-4" /> Instagram
               </a>
             </li>
             <li>
-              <a href={googleProfile.review} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
+              <a href={googleProfile.review} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 hover:text-white">
                 <Star className="size-4" /> Auf Google bewerten
               </a>
             </li>
@@ -109,16 +109,16 @@ export function Footer({ s }: { s: SiteSettings }) {
       <div className="border-olive-soft/10 relative border-t">
         <nav aria-label="Catering in der Region" className="container-x py-6 text-[0.85rem]">
           <h2 className="mb-3 text-xs font-medium tracking-[0.25em] text-[#f08a3e] uppercase">Catering in der Region</h2>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap gap-x-5">
             {regions.map((r) => (
               <li key={r.slug}>
-                <Link href={`/catering/${r.slug}`} className="text-olive-soft/80 hover:text-white">
+                <Link href={`/catering/${r.slug}`} className="text-olive-soft/80 inline-flex min-h-11 items-center hover:text-white">
                   Catering {r.name}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/catering" className="text-olive-soft/80 underline underline-offset-4 hover:text-white">Liefergebiet</Link>
+              <Link href="/catering" className="text-olive-soft/80 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">Liefergebiet</Link>
             </li>
           </ul>
         </nav>
