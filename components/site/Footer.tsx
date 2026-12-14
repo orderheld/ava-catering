@@ -21,7 +21,7 @@ export function Footer({ s }: { s: SiteSettings }) {
         </div>
         <div>
           <h2 className="mb-5 text-xs font-medium tracking-[0.25em] text-[#f08a3e] uppercase">Angebot</h2>
-          <ul className="space-y-3 text-[0.95rem]">
+          <ul className="md:space-y-3 text-[0.95rem]">
             {[
               ['Apéro-Buffet', '/angebot/apero'],
               ['Mezze-Buffet', '/angebot/mezze'],
@@ -30,7 +30,7 @@ export function Footer({ s }: { s: SiteSettings }) {
               ['Süsses & Gebäck', '/angebot/suesses'],
             ].map(([l, h]) => (
               <li key={h}>
-                <Link href={h} className="link-underline hover:text-white">{l}</Link>
+                <Link href={h} className="inline-flex min-h-11 items-center hover:text-white md:min-h-0"><span className="link-underline">{l}</span></Link>
               </li>
             ))}
           </ul>
@@ -88,7 +88,7 @@ export function Footer({ s }: { s: SiteSettings }) {
         </div>
         <div>
           <h2 className="mb-5 text-xs font-medium tracking-[0.25em] text-[#f08a3e] uppercase">Seiten</h2>
-          <ul className="space-y-3 text-[0.95rem]">
+          <ul className="md:space-y-3 text-[0.95rem]">
             {[
               ['Firmen & Geschäfte', '/firmen'],
               ['Feste & Feiern', '/privat'],
@@ -98,7 +98,7 @@ export function Footer({ s }: { s: SiteSettings }) {
               ['Kontakt', '/kontakt'],
             ].map(([l, h]) => (
               <li key={h}>
-                <Link href={h} className="link-underline hover:text-white">{l}</Link>
+                <Link href={h} className="inline-flex min-h-11 items-center hover:text-white md:min-h-0"><span className="link-underline">{l}</span></Link>
               </li>
             ))}
           </ul>

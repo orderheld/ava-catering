@@ -59,7 +59,7 @@ export default async function Dashboard() {
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <Panel title="Neueste Anfragen" actions={<Link href="/admin/anfragen" className="text-orange text-sm">Alle →</Link>}>
+        <Panel title="Neueste Anfragen" actions={<Link href="/admin/anfragen" className="text-orange inline-flex min-h-11 items-center text-sm">Alle →</Link>}>
           {latest.length === 0 ? (
             <p className="text-muted">Noch keine Anfragen – sobald jemand das Formular ausfüllt, erscheint sie hier.</p>
           ) : (
@@ -80,7 +80,7 @@ export default async function Dashboard() {
             </ul>
           )}
         </Panel>
-        <Panel title="Nächste Anlässe" actions={<Link href="/admin/kalender" className="text-orange text-sm">Kalender →</Link>}>
+        <Panel title="Nächste Anlässe" actions={<Link href="/admin/kalender" className="text-orange inline-flex min-h-11 items-center text-sm">Kalender →</Link>}>
           {upcoming.length === 0 ? (
             <p className="text-muted">Keine anstehenden Anlässe.</p>
           ) : (
