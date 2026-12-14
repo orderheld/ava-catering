@@ -388,7 +388,7 @@ export function ImageHero({
             {children}
           </div>
           <div className="relative mx-auto aspect-[5/4] w-full max-w-[600px] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] shadow-[0_40px_80px_-40px_rgba(47,57,22,0.55)] sm:aspect-[4/4] lg:mr-0">
-            <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1024px) 600px, 92vw" className="object-cover" />
+            <Image src={image} alt={imageAlt} fill loading="eager" fetchPriority="high" sizes="(min-width:1024px) 600px, 92vw" className="object-cover" />
           </div>
         </div>
       </div>
