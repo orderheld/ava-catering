@@ -466,7 +466,7 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
           </dl>
           <div className="border-olive-soft/15 mt-7 border-t pt-6 text-sm">
             <p>Lieber persönlich?</p>
-            <a href={telHref(phone)} className="text-cream hover:text-orange-soft mt-2 inline-flex items-center gap-2 font-serif text-2xl">
+            <a href={telHref(phone)} className="text-cream hover:text-orange-soft mt-2 inline-flex min-h-11 items-center gap-2 font-serif text-2xl">
               <Phone className="size-4" /> {phone.replace('+41 ', '0')}
             </a>
           </div>
