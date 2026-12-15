@@ -356,10 +356,10 @@ export function ImageHero({
       <Thread className="top-0 left-0 hidden h-full w-full lg:block" viewBox="0 0 1400 700" d="M-20 680C300 700 520 640 640 520S780 180 900 100s320-60 520 40" />
       <div className="container-x relative">
         {crumbs && (
-          <nav aria-label="Brotkrümel" className="text-muted mb-8 text-sm">
+          <nav aria-label="Brotkrümel" className="text-muted -mt-3 mb-5 text-sm">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-orange">Start</Link>
+                <Link href="/" className="hover:text-orange inline-flex min-h-11 items-center">Start</Link>
               </li>
               {crumbs.map((c, i) => (
                 <li key={c.href} className="flex items-center gap-2">
@@ -367,7 +367,7 @@ export function ImageHero({
                   {i === crumbs.length - 1 ? (
                     <span aria-current="page" className="text-ink/80">{c.label}</span>
                   ) : (
-                    <Link href={c.href} className="hover:text-orange">{c.label}</Link>
+                    <Link href={c.href} className="hover:text-orange inline-flex min-h-11 items-center">{c.label}</Link>
                   )}
                 </li>
               ))}
@@ -490,7 +490,7 @@ export function RegionBlock({ s }: { s: SiteSettings }) {
             </li>
           ))}
           <li>
-            <Link href="/catering" className="text-muted hover:text-orange inline-flex px-2 py-2 text-sm italic underline-offset-4 hover:underline">
+            <Link href="/catering" className="text-muted hover:text-orange inline-flex min-h-11 items-center px-2 text-sm italic underline-offset-4 hover:underline">
               … und weitere Orte auf Anfrage
             </Link>
           </li>
