@@ -57,7 +57,7 @@ export function QuantityCalculator({ light = false }: { light?: boolean }) {
               step={5}
               value={guests}
               onChange={(e) => setGuests(Number(e.target.value))}
-              className="accent-orange h-2 w-full cursor-pointer"
+              className="accent-orange h-11 w-full cursor-pointer"
             />
             <output htmlFor="calc-guests" className={cn('w-16 shrink-0 text-right font-serif text-4xl tabular-nums', light ? 'text-cream' : 'text-olive-deep')}>
               {guests}
