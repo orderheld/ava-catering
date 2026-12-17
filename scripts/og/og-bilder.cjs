@@ -2,6 +2,7 @@
 //   public/og/catering-<ort>.jpg   für jede Ortsseite aus lib/regions.ts
 //   public/og/catering-region.jpg  für /catering
 //   public/og/angebot-<kapitel>.jpg für die Angebots-Kapitel
+//   public/og/anlass-<anlass>.jpg   für die Anlass-Seiten aus lib/occasions.ts
 //
 // Aufruf (braucht Playwright/Chromium, z.B. in der Cloud-Umgebung vorinstalliert):
 //   node scripts/og/og-bilder.cjs
@@ -77,6 +78,23 @@ const categories = [
   { slug: 'suesses', line1: 'Süsses', line2: '& Gebäck', keywords: ['Kuchen', 'Dessertbuffet', 'Kaffeepause'], image: '/images/suess-torte.webp' },
 ]
 
+// Anlass-Seiten: Bild aus lib/occasions.ts, Titel hier (kurz, damit er aufs Vorschaubild passt)
+const occasions = [
+  { slug: 'neujahrsapero', line1: 'Neujahrsapéro', line2: 'für Firmen', keywords: ['Fingerfood', 'Apéro riche', 'Lieferung'] },
+  { slug: 'weihnachtsapero', line1: 'Weihnachtsapéro', line2: '& Firmenessen', keywords: ['Häppchen', 'Buffet', 'Gebäck'] },
+  { slug: 'geschaeftseroeffnung', line1: 'Catering zur', line2: 'Eröffnung', keywords: ['Fingerfood', 'Kundenevent', 'Apéro'] },
+  { slug: 'firmenjubilaeum', line1: 'Firmenfeier', line2: '& Jubiläum', keywords: ['Apéro riche', 'Mezze', 'Teamevent'] },
+  { slug: 'seminar-workshop', line1: 'Seminar', line2: '& Workshop', keywords: ['Lunch-Box', 'Buffet', 'Kaffeepause'] },
+  { slug: 'geburtstag', line1: 'Partyservice', line2: 'Geburtstag', keywords: ['Burger', 'Pizza', 'Mezze', 'Süsses'] },
+  { slug: 'familienfest', line1: 'Taufe, Kommunion', line2: '& Familienfest', keywords: ['Buffet', 'Torte', 'Lieferung'] },
+  { slug: 'vereinsanlass', line1: 'Vereinsanlass', line2: '& GV-Apéro', keywords: ['Apéro', 'Helferessen', 'Buffet'] },
+]
+function readOccasionImage(slug) {
+  const src = fs.readFileSync(path.join(root, 'lib/occasions.ts'), 'utf8')
+  const block = src.slice(src.indexOf(`slug: '${slug}'`))
+  return block.match(/\n    image: '([^']*)'/)[1]
+}
+
 ;(async () => {
   const browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
@@ -90,6 +108,7 @@ const categories = [
     })),
     { file: 'catering-region.jpg', line1: 'Catering', line2: 'in der Region', keywords: ['Luzern', 'Aargau', 'Solothurn', 'Bern'], photo: img('/images/tafel-gross.webp') },
     ...categories.map((c) => ({ file: `angebot-${c.slug}.jpg`, line1: c.line1, line2: c.line2, keywords: c.keywords, photo: img(c.image) })),
+    ...occasions.map((o) => ({ file: `anlass-${o.slug}.jpg`, line1: o.line1, line2: o.line2, keywords: o.keywords, photo: img(readOccasionImage(o.slug)) })),
   ]
   for (const j of jobs) {
     await page.setContent(html(j), { waitUntil: 'load' })

@@ -12,7 +12,7 @@ export default async function Dashboard() {
   if (!db) return (<><PageTitle title="Übersicht" /><DbMissing /></>)
 
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(new Date())
-  const [counts, latest, upcoming, [openOffers]] = await Promise.all([
+  const [counts, latest, upcoming, [openOffers], origins] = await Promise.all([
     db
       .select({
         neu: sql<number>`count(*) filter (where ${inquiries.status} = 'neu')::int`,
@@ -32,7 +32,20 @@ export default async function Dashboard() {
       .from(offers)
       .where(eq(offers.status, 'gesendet'))
       .catch(() => [{ n: 0 }]),
+    // Herkunft der Anfragen der letzten 90 Tage (automatisch erkannt bzw. Angabe im Formular)
+    db
+      .select({ source: inquiries.source, heardFrom: inquiries.heardFrom })
+      .from(inquiries)
+      .where(and(ne(inquiries.status, 'spam'), gte(inquiries.createdAt, sql`now() - interval '90 days'`)))
+      .catch(() => []),
   ])
+  const originCount = new Map<string, number>()
+  for (const o of origins) {
+    const auto = o.source?.split(' · ')[0].replace(/ \(.*\)$/, '')
+    const label = auto && !auto.startsWith('Direkt') ? auto : (o.heardFrom ?? auto ?? 'Unbekannt')
+    originCount.set(label, (originCount.get(label) ?? 0) + 1)
+  }
+  const originList = [...originCount].sort((a, b) => b[1] - a[1])
   const c = counts[0]
   // 'de-CH' liefert «07 Uhr» (→ NaN), darum reine Stundenzahl im 24-h-Format
   const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Zurich' }).format(new Date()))
@@ -101,6 +114,22 @@ export default async function Dashboard() {
                     </span>
                     <StatusBadge status={i.status} />
                   </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
+
+      <div className="mt-6">
+        <Panel title="Woher kommen die Anfragen? (letzte 90 Tage)">
+          {originList.length === 0 ? (
+            <p className="text-muted">Noch keine Angaben. Ab jetzt zeigt jede neue Anfrage, ob sie über Google, Instagram, ChatGPT, einen Flyer oder eine Empfehlung kam.</p>
+          ) : (
+            <ul className="flex flex-wrap gap-2">
+              {originList.map(([label, n]) => (
+                <li key={label} className="bg-sand text-olive-deep rounded-full px-4 py-2 text-[0.95rem]">
+                  {label} <span className="font-semibold">{n}</span>
                 </li>
               ))}
             </ul>

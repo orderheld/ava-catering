@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from '@/components/Icons'
+import { OccasionLinks } from '@/components/site/OccasionLinks'
 import { ContactChips, CtaBand, Faq, ImageHero, JsonLd, RegionBlock, SectionHead, ThemeCards, breadcrumbJsonLd, faqGroups, faqJsonLd } from '@/components/site/sections'
 import { getSettings, getThemes } from '@/lib/data'
 import { pageMeta } from '@/lib/seo'
@@ -89,6 +90,8 @@ export default async function PrivatPage() {
           <Faq items={faq} />
         </div>
       </section>
+
+      <OccasionLinks audience="privat" title="Für jedes *Fest*." />
 
       <section className="bg-sand/60 py-20 lg:py-28">
         <div className="container-x">

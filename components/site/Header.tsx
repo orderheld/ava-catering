@@ -15,7 +15,20 @@ const nav = [
   { href: '/kontakt', label: 'Kontakt' },
 ]
 
-export function Header({ phone, email, whatsapp, announcement }: { phone: string; email: string; whatsapp: string; announcement: string }) {
+export function Header({
+  phone,
+  email,
+  whatsapp,
+  announcement,
+  seasonal,
+}: {
+  phone: string
+  email: string
+  whatsapp: string
+  announcement: string
+  /** Festtags-Hinweis (lib/season.ts), nur wenn im Admin keine eigene Ankündigung steht */
+  seasonal?: { href: string; text: string } | null
+}) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
@@ -33,8 +46,16 @@ export function Header({ phone, email, whatsapp, announcement }: { phone: string
 
   return (
     <>
-      {announcement && (
+      {announcement ? (
         <div className="bg-olive text-olive-soft px-4 py-2 text-center text-[0.82rem] tracking-wide">{announcement}</div>
+      ) : (
+        seasonal && (
+          <Link href={seasonal.href} className="festive-bar group bg-olive-deep text-gold-soft relative z-[51] flex min-h-11 items-center justify-center gap-3 px-4 py-2 text-center text-[0.8rem] tracking-[0.14em] uppercase">
+            <span aria-hidden className="text-gold">✦</span>
+            <span className="group-hover:text-white">{seasonal.text}</span>
+            <ArrowRight className="text-gold size-3.5 shrink-0 transition group-hover:translate-x-1" />
+          </Link>
+        )
       )}
       <div className="bg-olive-deep text-olive-soft/85 hidden text-[0.8rem] tracking-wide lg:block">
         <div className="container-x flex h-9 items-center justify-between">

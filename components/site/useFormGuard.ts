@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 import { getFormToken } from '@/lib/inquiry'
+import { readSource } from './SourceTracker'
 
 const MIN_MS = 3300 // etwas mehr als MIN_FILL_MS in lib/spam.ts
 const REFRESH_MS = 6 * 3600_000
@@ -33,6 +34,9 @@ export function useFormGuard() {
         if (wait > 0) await new Promise((r) => setTimeout(r, wait))
         fd.set('ft', tok.current.value)
       }
+      // Herkunft des Besuchs (Google, Instagram-Werbung, ChatGPT …) fürs Admin
+      const src = readSource()
+      if (src) fd.set('src', JSON.stringify(src))
       return fd
     },
     [load],
