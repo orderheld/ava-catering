@@ -29,6 +29,10 @@ export const inquiries = pgTable('inquiries', {
   internalNotes: text('internal_notes'),
   offerAmount: text('offer_amount'),
   ipHash: varchar('ip_hash', { length: 64 }),
+  /** Herkunft des Besuchs, automatisch erkannt (z.B. «Google-Suche · Einstieg /catering/reiden») */
+  source: text('source'),
+  /** Antwort auf «Wie sind Sie auf uns aufmerksam geworden?» */
+  heardFrom: varchar('heard_from', { length: 60 }),
 }, (t) => [
   index('inquiries_status_idx').on(t.status),
   index('inquiries_created_at_idx').on(t.createdAt),

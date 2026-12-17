@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight, Check } from '@/components/Icons'
 import { QuantityCalculator } from '@/components/site/QuantityCalculator'
+import { OccasionLinks } from '@/components/site/OccasionLinks'
+import { SeasonalFeature } from '@/components/site/SeasonalFeature'
 import { ContactChips, CtaBand, Faq, ImageHero, JsonLd, PackageCards, RegionBlock, SectionHead, TrustBar, breadcrumbJsonLd, faqGroups, faqJsonLd } from '@/components/site/sections'
 import { getSettings } from '@/lib/data'
 import { pageMeta } from '@/lib/seo'
@@ -76,6 +78,8 @@ export default async function FirmenPage() {
         <TrustBar />
       </div>
 
+      <SeasonalFeature />
+
       <section className="pb-20 lg:pb-28">
         <div className="container-x">
           <SectionHead eyebrow="Für wen" title="Für das *Team*. Für Ihre *Kunden*." />
@@ -147,6 +151,8 @@ export default async function FirmenPage() {
           </ol>
         </div>
       </section>
+
+      <OccasionLinks audience="firmen" title="Für jeden *Geschäftsanlass*." />
 
       <section className="bg-sand/60 py-20 lg:py-28">
         <div className="container-x">

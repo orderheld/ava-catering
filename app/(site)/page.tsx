@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Accent } from '@/components/Accent'
 import { ArrowRight, Heart, Leaf, Truck } from '@/components/Icons'
 import { LazyVideo } from '@/components/site/LazyVideo'
+import { SeasonalFeature } from '@/components/site/SeasonalFeature'
 import { QuantityCalculator } from '@/components/site/QuantityCalculator'
 import { AudienceSplit, CtaBand, Faq, JsonLd, RegionBlock, SectionHead, ThemeCards, Thread, TrustBar, faqJsonLd, faqs } from '@/components/site/sections'
 import { occasions } from '@/lib/content'
@@ -126,6 +127,8 @@ export default async function HomePage() {
       <div className="container-x pb-20 lg:pb-24">
         <TrustBar />
       </div>
+
+      <SeasonalFeature />
 
       {/* ───────────── Firmen & Private ───────────── */}
       <section className="pb-20 lg:pb-28">

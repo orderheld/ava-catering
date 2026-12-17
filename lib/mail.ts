@@ -68,6 +68,9 @@ export type InquiryMailData = {
   email: string
   phone?: string | null
   message?: string | null
+  /** Nur in der Mail an AVA, nicht an Kundinnen und Kunden */
+  source?: string | null
+  heardFrom?: string | null
 }
 
 function summaryTable(d: InquiryMailData) {
@@ -102,11 +105,12 @@ export async function sendInquiryMails(d: InquiryMailData) {
       headline,
       `<h1 style="font-family:Georgia,serif;font-weight:normal;font-size:26px;margin:16px 0 4px;color:${C.olive}">${escapeHtml(headline)}</h1>
 <p style="margin:0;color:${C.muted}">${label}${d.id ? ` #${d.id}` : ''} über avacatering.ch</p>${summaryTable(d)}
+${d.source || d.heardFrom ? `<p style="margin:0;font-size:13px;color:${C.muted}">Herkunft: ${escapeHtml([d.source, d.heardFrom && `Angabe: ${d.heardFrom}`].filter(Boolean).join(' · '))}</p>` : ''}
 <p style="margin:24px 0 0"><a href="${siteUrl()}/admin/anfragen/${d.id}" style="display:inline-block;background:${C.orange};color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">Im Admin öffnen</a></p>
 <p style="font-size:13px;color:${C.muted}">Tipp: Direkt auf diese E-Mail antworten – die Antwort geht an ${escapeHtml(d.email)}.</p>`,
       headline,
     ),
-    text: `${headline}\n\n${summaryText(d)}\nIm Admin: ${siteUrl()}/admin/anfragen/${d.id}`,
+    text: `${headline}\n\n${summaryText(d)}${d.source || d.heardFrom ? `Herkunft: ${[d.source, d.heardFrom && `Angabe: ${d.heardFrom}`].filter(Boolean).join(' · ')}\n` : ''}\nIm Admin: ${siteUrl()}/admin/anfragen/${d.id}`,
   })
 
   const firstName = d.name.split(' ')[0]

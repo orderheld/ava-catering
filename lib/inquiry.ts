@@ -6,6 +6,7 @@ import { headers } from 'next/headers'
 import { after } from 'next/server'
 import { z } from 'zod'
 import { inquiries, inquiryLog } from '@/db/schema'
+import { describeSource, heardFromOptions } from './attribution'
 import { serviceOptions } from './content'
 import { getCategories } from './data'
 import { getDb } from './db'
@@ -46,6 +47,11 @@ const schema = z.object({
   email: z.string().trim().email('Bitte eine gültige E-Mail-Adresse angeben').max(200),
   phone: optional(40),
   message: optional(4000),
+  heardFrom: z
+    .enum(heardFromOptions)
+    .optional()
+    .catch(undefined)
+    .transform((v) => v ?? null),
   consent: z.literal('on', { error: 'Bitte bestätigen Sie die Datenschutzhinweise' }),
 })
 
@@ -81,6 +87,7 @@ export async function submitInquiry(_prev: InquiryState, fd: FormData): Promise<
     email: fd.get('email') ?? '',
     phone: fd.get('phone') ?? undefined,
     message: fd.get('message') ?? undefined,
+    heardFrom: fd.get('heardFrom') ?? undefined,
     consent: fd.get('consent') ?? undefined,
   })
 
@@ -111,7 +118,7 @@ export async function submitInquiry(_prev: InquiryState, fd: FormData): Promise<
     check.spam = true
     check.reasons.push('Verstecktes Feld ausgefüllt')
   }
-  const record = { ...d, offerings, service, guests: d.guests ?? null, ipHash }
+  const record = { ...d, offerings, service, guests: d.guests ?? null, ipHash, source: describeSource(fd.get('src')) }
   let id = 0
   let spam = check.spam
   const db = getDb()

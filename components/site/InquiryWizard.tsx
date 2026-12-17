@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Calendar, Check, Phone, Users } from '@/components/Icons'
+import { heardFromOptions } from '@/lib/attribution'
 import { budgetOptions, dietaryOptions, eventTypes, serviceOptions } from '@/lib/content'
 import { submitInquiry, type InquiryState } from '@/lib/inquiry'
 import { useFormGuard } from './useFormGuard'
@@ -85,6 +86,7 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
   const [location, setLocation] = useState(initialLocation ?? '')
   const [service, setService] = useState('')
   const [budget, setBudget] = useState('')
+  const [heardFrom, setHeardFrom] = useState('')
 
   const minDate = useMemo(() => {
     const d = new Date()
@@ -403,6 +405,17 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
               <textarea id="message" name="message" rows={5} className="field resize-y" placeholder="Wünsche, Allergien, Ideen zum Thema, Anzahl Kinder …" />
             </div>
           </div>
+          <div className="mt-8">
+            <p className="label">Wie sind Sie auf uns aufmerksam geworden? (optional)</p>
+            <div className="flex flex-wrap gap-2">
+              {heardFromOptions.map((h) => (
+                <label key={h} className={cn('inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2.5 text-sm transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-orange/20', heardFrom === h ? 'bg-olive border-olive text-white' : 'border-line hover:border-olive/40 bg-white')}>
+                  <input type="radio" name="heardFrom" value={h} checked={heardFrom === h} onChange={() => setHeardFrom(h)} className="sr-only" />
+                  {h}
+                </label>
+              ))}
+            </div>
+          </div>
           <label className="text-muted mt-6 flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
             <input type="checkbox" name="consent" className="accent-orange mt-1 size-4 shrink-0" aria-invalid={!!errors.consent} />
             <span>
@@ -412,6 +425,16 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
           </label>
           {err('consent')}
         </fieldset>
+
+        {step === steps.length - 1 && (
+          <ul className="text-olive mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {['Unverbindlich & kostenlos', 'Offerte in der Regel innert zwei Arbeitstagen', 'Keine Werbung, kein Newsletter'].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check className="text-orange size-3.5" /> {t}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {state?.error && !state.ok && <p className="bg-orange-soft text-orange-deep mt-8 rounded-2xl px-4 py-3 text-sm">{state.error}</p>}
 
@@ -424,11 +447,11 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
             <span />
           )}
           {step < steps.length - 1 ? (
-            <button type="button" onClick={next} className="btn btn-primary">
+            <button key="weiter" type="button" onClick={next} className="btn btn-primary">
               Weiter <ArrowRight className="size-4" />
             </button>
           ) : (
-            <button type="submit" disabled={pending} className="btn btn-primary disabled:opacity-60">
+            <button key="senden" type="submit" disabled={pending} className="btn btn-primary disabled:opacity-60">
               {pending ? 'Wird gesendet …' : 'Anfrage senden'} {!pending && <ArrowRight className="size-4" />}
             </button>
           )}

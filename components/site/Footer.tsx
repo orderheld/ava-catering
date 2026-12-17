@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { googleProfile, instagramUrl, phoneHours, type SiteSettings } from '@/lib/content'
 import { Clock, Instagram, Mail, Phone, Pin, Star, Whatsapp } from '@/components/Icons'
+import { occasionList } from '@/lib/occasions'
 import { regions } from '@/lib/regions'
 import { telHref } from '@/lib/utils'
 
@@ -120,6 +121,21 @@ export function Footer({ s }: { s: SiteSettings }) {
             <li>
               <Link href="/catering" className="text-olive-soft/80 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">Liefergebiet</Link>
             </li>
+          </ul>
+        </nav>
+      </div>
+      {/* Anlässe: interne Links auf die Anlass-Seiten (Suche nach dem Anlass) */}
+      <div className="border-olive-soft/10 relative border-t">
+        <nav aria-label="Catering nach Anlass" className="container-x py-6 text-[0.85rem]">
+          <h2 className="mb-3 text-xs font-medium tracking-[0.25em] text-[#f08a3e] uppercase">Catering nach Anlass</h2>
+          <ul className="flex flex-wrap gap-x-5">
+            {occasionList.map((o) => (
+              <li key={o.slug}>
+                <Link href={`/anlass/${o.slug}`} className="text-olive-soft/80 inline-flex min-h-11 items-center hover:text-white">
+                  {o.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

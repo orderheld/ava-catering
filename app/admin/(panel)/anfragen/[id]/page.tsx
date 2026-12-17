@@ -44,6 +44,8 @@ export default async function AnfrageDetail({ params }: { params: Promise<{ id: 
     ['Buffet', inq.offerings.map(offeringLabel).join(', ')],
     ['Themen', inq.themes.join(', ')],
     ['Ernährung', inq.dietary.join(', ')],
+    ['Herkunft', inq.source],
+    ['Aufmerksam durch', inq.heardFrom],
   ]
 
   return (
