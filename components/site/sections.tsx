@@ -302,7 +302,7 @@ export function CtaBand({ s, title = 'Erzählen Sie uns von Ihrem *Anlass.*' }: 
           </div>
           <p className="text-olive-soft/70 mt-8 text-sm">
             Lieber per E-Mail?{' '}
-            <a href={`mailto:${s.email}`} className="text-cream underline decoration-orange underline-offset-4 hover:text-white">
+            <a href={`mailto:${s.email}`} className="text-cream inline-flex min-h-11 items-center underline decoration-orange underline-offset-4 hover:text-white">
               {s.email}
             </a>
           </p>

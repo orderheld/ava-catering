@@ -34,7 +34,8 @@ export default async function Dashboard() {
       .catch(() => [{ n: 0 }]),
   ])
   const c = counts[0]
-  const hour = Number(new Intl.DateTimeFormat('de-CH', { hour: 'numeric', timeZone: 'Europe/Zurich' }).format(new Date()))
+  // 'de-CH' liefert «07 Uhr» (→ NaN), darum reine Stundenzahl im 24-h-Format
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Zurich' }).format(new Date()))
   const greet = hour < 11 ? 'Guten Morgen' : hour < 18 ? 'Hallo' : 'Guten Abend'
 
   return (

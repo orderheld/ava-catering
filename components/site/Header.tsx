@@ -61,7 +61,7 @@ export function Header({ phone, email, whatsapp, announcement }: { phone: string
         )}
       >
         <div className={cn('container-x flex items-center justify-between transition-all duration-500', scrolled ? 'h-16' : 'h-20 lg:h-24')}>
-          <Link href="/" className="relative z-10 shrink-0" aria-label="AVA Catering – Startseite">
+          <Link href="/" className="relative z-10 flex min-h-11 shrink-0 items-center" aria-label="AVA Catering – Startseite">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/ava-logo-horizontal.svg"
@@ -134,18 +134,18 @@ export function Header({ phone, email, whatsapp, announcement }: { phone: string
             Anfrage starten <ArrowRight className="size-4" />
           </Link>
           <div className="grid grid-cols-3 gap-2">
-            <a href={telHref(phone)} className="btn btn-secondary !px-2 text-sm">
+            <a href={telHref(phone)} className="btn btn-secondary min-h-11 !px-2 text-sm">
               <Phone className="size-4" /> Anrufen
             </a>
-            <a href={`mailto:${email}`} className="btn btn-secondary !px-2 text-sm">
+            <a href={`mailto:${email}`} className="btn btn-secondary min-h-11 !px-2 text-sm">
               <Mail className="size-4" /> E-Mail
             </a>
             {whatsapp ? (
-              <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary !px-2 text-sm">
+              <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary min-h-11 !px-2 text-sm">
                 <Whatsapp className="size-4" /> WhatsApp
               </a>
             ) : (
-              <Link href="/kontakt" className="btn btn-secondary !px-2 text-sm">Kontakt</Link>
+              <Link href="/kontakt" className="btn btn-secondary min-h-11 !px-2 text-sm">Kontakt</Link>
             )}
           </div>
         </div>
