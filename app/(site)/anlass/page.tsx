@@ -17,13 +17,14 @@ export const metadata = pageMeta({
   image: '/og-angebot.jpg',
 })
 
-function Cards({ list }: { list: Occasion[] }) {
+/** `top`: erste Reihe oben auf der Seite – ohne Einblend-Animation und mit schnell geladenem ersten Bild (LCP auf dem Handy). */
+function Cards({ list, top = false }: { list: Occasion[]; top?: boolean }) {
   return (
     <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {list.map((o, i) => (
-        <li key={o.slug} data-reveal style={{ '--d': `${(i % 4) * 70}ms` } as React.CSSProperties}>
+        <li key={o.slug} data-reveal={top ? undefined : ''} style={{ '--d': `${(i % 4) * 70}ms` } as React.CSSProperties}>
           <Link href={`/anlass/${o.slug}`} className="group bg-olive relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[1.5rem] p-6">
-            <Image src={o.image} alt="" fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-(--ease-soft) group-hover:scale-105" />
+            <Image src={o.image} alt="" fill {...(top && i === 0 ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {})} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-(--ease-soft) group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
             <div className="relative">
               <h3 className="text-cream font-serif text-[1.8rem] leading-tight">{o.name}</h3>
@@ -57,7 +58,7 @@ export default async function OccasionHub() {
         <div className="container-x space-y-16">
           <div>
             <SectionHead eyebrow="Firmen & Geschäfte" title="Fürs *Geschäft*." />
-            <Cards list={occasionList.filter((o) => o.audience === 'firmen')} />
+            <Cards list={occasionList.filter((o) => o.audience === 'firmen')} top />
           </div>
           <div>
             <SectionHead eyebrow="Private & Vereine" title="Fürs *Fest*." />
