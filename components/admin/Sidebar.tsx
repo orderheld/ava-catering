@@ -62,7 +62,7 @@ function Icon({ d, className }: { d: string; className?: string }) {
 }
 
 const Badge = ({ n }: { n: number }) =>
-  n > 0 ? <span className="bg-orange ml-auto min-w-6 rounded-full px-2 py-0.5 text-center text-[0.75rem] leading-5 font-semibold text-white">{n}</span> : null
+  n > 0 ? <span className="bg-orange ml-auto min-w-6 rounded-full px-2 py-0.5 text-center text-[0.8rem] leading-5 font-semibold text-white">{n}</span> : null
 
 export function Sidebar({ newCount }: { newCount: number }) {
   const path = usePathname()
@@ -139,7 +139,7 @@ export function Sidebar({ newCount }: { newCount: number }) {
             <Icon d={t.icon} />
             {t.label}
             {t.href === '/admin/anfragen' && newCount > 0 && (
-              <span className="bg-orange absolute top-1 left-1/2 ml-2 min-w-5 rounded-full px-1.5 text-center text-[0.68rem] leading-5 text-white">{newCount}</span>
+              <span className="bg-orange absolute top-0.5 left-1/2 ml-2 min-w-6 rounded-full px-1.5 text-center text-[0.8rem] leading-6 font-bold text-white">{newCount}</span>
             )}
           </Link>
         ))}
