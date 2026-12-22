@@ -11,6 +11,7 @@ import { FestiveSnow } from '@/components/site/FestiveSnow'
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const s = await getSettings()
+  const seasonal = seasonalNote()
   return (
     <>
       <JsonLd data={businessJsonLd(s)} />
@@ -18,7 +19,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Zum Inhalt springen
       </a>
       <FestiveSnow />
-      <Header phone={s.phone} email={s.email} whatsapp={s.whatsapp} announcement={s.announcement} seasonal={seasonalNote()} />
+      <Header phone={s.phone} email={s.email} whatsapp={s.whatsapp} announcement={s.announcement} seasonal={seasonal && { href: seasonal.href, text: seasonal.text }} />
       <main id="main">{children}</main>
       <Footer s={s} />
       <MobileBar phone={s.phone} whatsapp={s.whatsapp} />

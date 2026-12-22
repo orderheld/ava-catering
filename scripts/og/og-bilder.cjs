@@ -88,6 +88,7 @@ const occasions = [
   { slug: 'geburtstag', line1: 'Partyservice', line2: 'Geburtstag', keywords: ['Burger', 'Pizza', 'Mezze', 'Süsses'] },
   { slug: 'familienfest', line1: 'Taufe, Kommunion', line2: '& Familienfest', keywords: ['Buffet', 'Torte', 'Lieferung'] },
   { slug: 'vereinsanlass', line1: 'Vereinsanlass', line2: '& GV-Apéro', keywords: ['Apéro', 'Helferessen', 'Buffet'] },
+  { slug: 'sommerfest', line1: 'Sommerfest', line2: '& Gartenfest', keywords: ['Burger', 'Grillgemüse', 'Fingerfood'] },
 ]
 function readOccasionImage(slug) {
   const src = fs.readFileSync(path.join(root, 'lib/occasions.ts'), 'utf8')

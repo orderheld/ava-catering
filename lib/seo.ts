@@ -6,7 +6,7 @@ import { plain, siteUrl } from '@/lib/utils'
 const SITE = 'AVA Catering'
 
 /** Stand der Website-Inhalte für sitemap.xml (lastmod). Bei grösseren Text-/Angebotsänderungen anpassen. */
-export const SITE_UPDATED = '2026-12-18'
+export const SITE_UPDATED = '2026-12-22'
 
 /** Stabile ID des Betriebs für strukturierte Daten (verknüpft LocalBusiness, Service usw.). */
 export const businessId = () => `${siteUrl()}/#business`

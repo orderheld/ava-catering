@@ -34,6 +34,8 @@ export type Occasion = {
   imageAlt: string
   /** Zeitraum (Monate 1–12), in dem der Anlass saisonal hervorgehoben wird */
   season?: number[]
+  /** Passt für Firmen und Private gleichermassen (Saison-Karte erscheint dann auch auf /firmen) */
+  forBoth?: boolean
 }
 
 export const occasionList: Occasion[] = [
@@ -255,6 +257,35 @@ export const occasionList: Occasion[] = [
     image: '/images/gebaeck-boerek.webp',
     imageAlt: 'Börek-Rollen aus dem Ofen für einen Vereinsapéro',
   },
+  {
+    slug: 'sommerfest',
+    name: 'Sommerfest & Gartenfest',
+    audience: 'privat',
+    forBoth: true,
+    eventType: 'Familienfest',
+    metaTitle: 'Catering für Sommerfest & Gartenfest',
+    description:
+      'Catering fürs Sommerfest im Garten, Quartier, Verein oder Team: Burger, Pizza, Grillgemüse, Fingerfood und Süsses. Hausgemacht von AVA Catering aus Pfaffnau.',
+    eyebrow: 'Sommerfest · Gartenfest',
+    title: 'Der Sommer schmeckt am besten *draussen.*',
+    intro:
+      'Lange Abende, ein Tisch im Garten und alle, die man gern hat: Für Ihr Sommerfest bereiten wir Buffets zu, die bei warmem Wetter Freude machen. Ob Gartenfest mit der Familie, Quartierfest, Vereinsplausch oder Sommerabend mit dem Team.',
+    points: [
+      { t: 'Leicht und sommerlich', d: 'Grillgemüse, frische Salate, Fingerfood und Gebäck, die auch draussen gut schmecken.' },
+      { t: 'Burger- oder Pizza-Abend', d: 'Ein Themenbuffet, bei dem sich alle selbst bedienen: unkompliziert und gesellig.' },
+      { t: 'Sommerwochenenden sind beliebt', d: 'Zwischen Juni und August sind die Samstage schnell vergeben. Sichern Sie sich Ihr Wunschdatum früh.' },
+    ],
+    buffets: ['themen-party', 'mezze', 'apero', 'suesses'],
+    tip: 'Tipp: Für ein Sommerfest am Abend ersetzt ein Themenbuffet mit Beilagen das Abendessen. Ein Dessertbuffet rundet ab.',
+    faq: [
+      { q: 'Können Sie in den Garten oder ins Quartier liefern?', a: 'Ja. Geben Sie den Ort in der Anfrage an. Wir liefern in die Region, auf Wunsch mit Aufbau. Abholung in Pfaffnau ist ebenfalls möglich.' },
+      { q: 'Eignet sich das auch für ein Sommerfest mit dem Team?', a: 'Ja. Viele Firmen feiern im Sommer draussen. Ihre Firma erhält eine Rechnung, Ablauf und Menge stimmen wir mit Ihnen ab.' },
+      { q: 'Wie früh sollte ich anfragen?', a: 'Am besten mindestens 7 Tage vorher, für Samstage im Juni, Juli und August lieber einige Wochen früher.' },
+    ],
+    image: '/images/themen-burger-2.webp',
+    imageAlt: 'Hausgemachte Burger für ein Sommerfest im Garten',
+    season: [6, 7, 8],
+  },
 ]
 
 export const occasionBySlug = (slug: string) => occasionList.find((o) => o.slug === slug)
@@ -262,17 +293,3 @@ export const occasionBySlug = (slug: string) => occasionList.find((o) => o.slug 
 export const occasionOgImage = (o: Occasion) => `/og/anlass-${o.slug}.jpg`
 
 export const occasionInquiryHref = (o: Occasion) => `/anfrage?anlass=${encodeURIComponent(o.eventType)}&von=${o.slug}`
-
-/** Monat in der Schweiz (1–12), unabhängig von der Server-Zeitzone. */
-export function swissMonth(d = new Date()) {
-  return Number(new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Europe/Zurich' }).format(d))
-}
-
-/** Anlass, der gerade Saison hat (für Hinweise auf Start- und Firmenseite). Neujahrsapéro hat Vorrang. */
-export function seasonalOccasion(d = new Date()) {
-  const m = swissMonth(d)
-  const day = Number(new Intl.DateTimeFormat('en', { day: 'numeric', timeZone: 'Europe/Zurich' }).format(d))
-  // Bis Mitte Dezember zuerst Weihnachten, danach Neujahr
-  if (m === 12 && day < 15) return occasionBySlug('weihnachtsapero')
-  return occasionList.find((o) => o.season?.includes(m))
-}
