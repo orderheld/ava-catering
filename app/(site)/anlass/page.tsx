@@ -12,7 +12,7 @@ export const revalidate = 300
 export const metadata = pageMeta({
   title: 'Catering nach Anlass: Apéro, Feier, Lunch',
   description:
-    'Catering für jeden Anlass: Neujahrs- und Weihnachtsapéro, Geschäftseröffnung, Firmenfeier, Seminar, Geburtstag, Taufe und Vereinsanlass. Hausgemacht aus Pfaffnau.',
+    'Catering für jeden Anlass: Neujahrs- und Weihnachtsapéro, Geschäftseröffnung, Firmenfeier, Seminar, Geburtstag, Taufe, GV und Sommerfest. Hausgemacht aus Pfaffnau.',
   path: '/anlass',
   image: '/og-angebot.jpg',
 })

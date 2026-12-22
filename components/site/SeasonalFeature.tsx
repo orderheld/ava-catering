@@ -1,18 +1,18 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from '@/components/Icons'
-import { occasionBySlug, occasionInquiryHref } from '@/lib/occasions'
+import { occasionInquiryHref } from '@/lib/occasions'
 import { seasonalNote } from '@/lib/season'
 
 /**
- * Saison-Karte (Weihnachts- bzw. Neujahrsapéro) für Start- und Firmenseite.
- * Erscheint nur in der Saison (lib/season.ts), sonst wird nichts angezeigt.
+ * Saison-Karte für Start- und Firmenseite: zeigt den Anlass, der gerade Saison hat (Kalender in lib/season.ts).
+ * Mit `audience="firmen"` erscheint sie nur, wenn der Anlass auch für Firmen passt.
  */
-export function SeasonalFeature() {
+export function SeasonalFeature({ audience }: { audience?: 'firmen' } = {}) {
   const note = seasonalNote()
   if (!note) return null
-  const o = occasionBySlug(note.href.split('/').pop()!)
-  if (!o) return null
+  const o = note.occasion
+  if (audience && o.audience !== audience && !o.forBoth) return null
   return (
     <section aria-label={note.short} className="container-x pb-20 lg:pb-24">
       <div data-reveal className="bg-olive-deep grain relative grid overflow-hidden rounded-[2rem] lg:grid-cols-[1.15fr_1fr]">
@@ -23,17 +23,9 @@ export function SeasonalFeature() {
             <span aria-hidden>✦</span> {note.short}
           </p>
           <h2 className="text-cream mt-6 font-serif text-[clamp(2.3rem,4.6vw,3.6rem)] leading-[1.05]">
-            {o.slug === 'neujahrsapero' ? (
-              <>
-                Das neue Jahr beginnt <em className="text-gold-soft">mit Ihrem Team.</em>
-              </>
-            ) : (
-              <>
-                Danke sagen, mit einem <em className="text-gold-soft">Buffet mit Herz.</em>
-              </>
-            )}
+            {note.headline[0]} <em className="text-gold-soft">{note.headline[1]}</em>
           </h2>
-          <p className="text-olive-soft/85 mt-6 max-w-lg text-lg leading-relaxed">{o.points[o.points.length - 1].d}</p>
+          <p className="text-olive-soft/85 mt-6 max-w-lg text-lg leading-relaxed">{note.body}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link href={occasionInquiryHref(o)} className="btn bg-gold-soft text-olive-deep hover:bg-white">
               Wunschdatum anfragen <ArrowRight className="size-4" />

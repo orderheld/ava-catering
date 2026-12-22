@@ -78,7 +78,7 @@ export default async function FirmenPage() {
         <TrustBar />
       </div>
 
-      <SeasonalFeature />
+      <SeasonalFeature audience="firmen" />
 
       <section className="pb-20 lg:pb-28">
         <div className="container-x">

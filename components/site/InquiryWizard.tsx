@@ -124,7 +124,6 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
     if (s === 2) {
       if (!date) e.eventDate = 'Bitte geben Sie ein Datum an.'
       if (!guests || guests < 1) e.guests = 'Bitte Personenzahl angeben.'
-      if (!service) e.service = 'Bitte wählen Sie Abholung oder Lieferung.'
     }
     setErrors(e)
     return Object.keys(e).length === 0
@@ -152,6 +151,10 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
         </h2>
         <p className="text-muted mt-6 text-lg leading-relaxed">
           Ihre Anfrage ist angekommen. Sie erhalten gleich eine Bestätigung per E-Mail. Dilsah meldet sich in der Regel innerhalb von zwei Arbeitstagen mit einem persönlichen Angebot.
+        </p>
+        <p className="text-muted mt-4 leading-relaxed">
+          Eilt es? Rufen Sie direkt an:{' '}
+          <a href={telHref(phone)} className="text-[#a84505] inline-flex min-h-11 items-center font-medium underline underline-offset-2">{phone.replace('+41 ', '0')}</a>
         </p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/" className="btn btn-secondary">Zur Startseite</Link>
@@ -351,7 +354,7 @@ export function InquiryWizard({ categories, themes, blocked, initialOffering, in
             </div>
           </div>
           <div className="mt-8">
-            <p className="label">Service *</p>
+            <p className="label">Abholung oder Lieferung? (optional)</p>
             <div className="grid gap-3 sm:grid-cols-3">
               {serviceOptions.map((o) => (
                 <Tile key={o.value} type="radio" name="service" value={o.value} checked={service === o.value} onChange={() => setService(o.value)}>
