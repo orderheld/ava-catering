@@ -149,7 +149,7 @@ export function Footer({ s }: { s: SiteSettings }) {
           </div>
           <p>
             Webdesign by{' '}
-            <a href="https://webnova.ch" target="_blank" rel="noopener" className="text-olive-soft underline decoration-olive-soft/40 underline-offset-4 hover:text-white hover:decoration-current">
+            <a href="https://webnova.ch" target="_blank" rel="noopener" className="text-olive-soft inline-flex min-h-11 items-center underline decoration-olive-soft/40 underline-offset-4 hover:text-white hover:decoration-current">
               webnova.ch
             </a>
           </p>
