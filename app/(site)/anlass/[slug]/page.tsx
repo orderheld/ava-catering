@@ -134,7 +134,7 @@ export default async function OccasionPage({ params }: Props) {
                 {c.image && <Image src={c.image} alt="" fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-(--ease-soft) group-hover:scale-105" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                 <div className="relative">
-                  <p className="text-orange-soft text-[0.7rem] tracking-[0.22em] uppercase">{c.subtitle}</p>
+                  <p className="text-orange-soft text-xs tracking-[0.22em] uppercase">{c.subtitle}</p>
                   <h3 className="text-cream mt-1 font-serif text-[1.7rem] leading-tight">{c.title}</h3>
                 </div>
               </Link>
