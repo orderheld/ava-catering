@@ -8,7 +8,7 @@ import { ActionForm, QuickForm, SubmitButton } from '@/components/admin/forms'
 import { ReplyComposer } from '@/components/admin/ReplyComposer'
 import { DbMissing, Panel, StatusBadge, statusMeta } from '@/components/admin/ui'
 import { inquiries, inquiryLog, inquiryStatuses, offers } from '@/db/schema'
-import { serviceOptions } from '@/lib/content'
+import { googleProfile, serviceOptions } from '@/lib/content'
 import { getCategories } from '@/lib/data'
 import { getDb } from '@/lib/db'
 import { formatChf, offerNumber } from '@/lib/offer'
@@ -33,6 +33,9 @@ export default async function AnfrageDetail({ params }: { params: Promise<{ id: 
   const latestOffer = offerList[0]
   const eventLabel = [inq.eventType, inq.eventDate && formatDate(inq.eventDate)].filter(Boolean).join(' am ') || 'Ihre Anfrage'
   const wa = inq.phone ? inq.phone.replace(/\D/g, '').replace(/^0/, '41') : null
+  // Nach einem bestätigten oder erledigten Anlass: per WhatsApp um eine Google-Bewertung bitten
+  const askReview = inq.kind !== 'kontakt' && (inq.status === 'bestaetigt' || inq.status === 'erledigt')
+  const reviewText = `Liebe/r ${inq.name.split(' ')[0]}, herzlichen Dank, dass ich für Ihren Anlass kochen durfte! Wenn es Ihnen geschmeckt hat, würde mir eine kurze Google-Bewertung sehr helfen: ${googleProfile.review} Herzliche Grüsse, Dilsah von AVA Catering`
 
   const facts: [string, React.ReactNode][] = [
     ['Anlass', inq.eventType],
@@ -148,6 +151,20 @@ export default async function AnfrageDetail({ params }: { params: Promise<{ id: 
               {wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary !px-5 !py-3">WhatsApp</a>}
               <a href={`mailto:${inq.email}`} className="btn btn-secondary !px-5 !py-3">E-Mail</a>
             </div>
+            {askReview && (
+              <div className="border-line mt-5 border-t pt-5">
+                <p className="font-medium">Um eine Google-Bewertung bitten</p>
+                <p className="text-muted mt-1 text-sm">Jede Bewertung hilft, dass AVA Catering in der Region bei Google weiter oben erscheint. Am besten 1–2 Tage nach dem Anlass.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {wa && (
+                    <a href={`https://wa.me/${wa}?text=${encodeURIComponent(reviewText)}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary !px-5 !py-3">
+                      Per WhatsApp bitten
+                    </a>
+                  )}
+                  <span className="text-muted self-center text-sm">oder unter «Antworten» die Vorlage «Danke &amp; Bewertung» wählen</span>
+                </div>
+              </div>
+            )}
           </Panel>
           <Panel title="Interne Notizen">
             <ActionForm key={inq.id} action={saveInquiryNotes} className="space-y-4">
