@@ -32,7 +32,8 @@ export default async function AnfrageDetail({ params }: { params: Promise<{ id: 
   const serviceLabel = (v: string | null) => (v ? (serviceOptions.find((o) => o.value === v)?.label ?? v) : null)
   const latestOffer = offerList[0]
   const eventLabel = [inq.eventType, inq.eventDate && formatDate(inq.eventDate)].filter(Boolean).join(' am ') || 'Ihre Anfrage'
-  const wa = inq.phone ? inq.phone.replace(/\D/g, '').replace(/^0/, '41') : null
+  // WhatsApp braucht die Nummer international ohne «+» oder «00»: 078… / +41 78… / 0041 78… → 4178…
+  const wa = inq.phone ? inq.phone.replace(/\D/g, '').replace(/^00/, '').replace(/^0/, '41') : null
   // Nach einem bestätigten oder erledigten Anlass: per WhatsApp um eine Google-Bewertung bitten
   const askReview = inq.kind !== 'kontakt' && (inq.status === 'bestaetigt' || inq.status === 'erledigt')
   const reviewText = `Liebe/r ${inq.name.split(' ')[0]}, herzlichen Dank, dass ich für Ihren Anlass kochen durfte! Wenn es Ihnen geschmeckt hat, würde mir eine kurze Google-Bewertung sehr helfen: ${googleProfile.review} Herzliche Grüsse, Dilsah von AVA Catering`
