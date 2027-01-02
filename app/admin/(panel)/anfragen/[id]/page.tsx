@@ -143,9 +143,9 @@ export default async function AnfrageDetail({ params }: { params: Promise<{ id: 
             </Panel>
           )}
           <Panel title="Kontakt">
-            <div className="space-y-3">
-              <a href={`mailto:${inq.email}`} className="hover:text-orange block break-all">✉ {inq.email}</a>
-              {inq.phone && <a href={telHref(inq.phone)} className="hover:text-orange block">☎ {inq.phone}</a>}
+            <div className="space-y-1">
+              <a href={`mailto:${inq.email}`} className="hover:text-orange flex min-h-11 items-center break-all">✉ {inq.email}</a>
+              {inq.phone && <a href={telHref(inq.phone)} className="hover:text-orange flex min-h-11 items-center">☎ {inq.phone}</a>}
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
               {inq.phone && <a href={telHref(inq.phone)} className="btn btn-secondary !px-5 !py-3">Anrufen</a>}
